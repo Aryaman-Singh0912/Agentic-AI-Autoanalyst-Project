@@ -6,14 +6,7 @@ import tempfile                                    # making uniquely named throw
 from backend.config import SANDBOX_TIMEOUT_SECONDS  # your 30-second limit from config.py
 
 
-WORKSPACE_DIR = os.path.join(                      # 4. glue the folder and "workspace" together into one path
-    os.path.dirname(                               # 3. go up one more folder: ...\backend\tools -> ...\backend
-        os.path.dirname(                           # 2. go up one folder: ...\tools\sandbox.py -> ...\backend\tools
-            os.path.abspath(__file__)              # 1. the full address of this file (sandbox.py)
-        )
-    ),
-    "workspace"                                    # the folder name to add at the end
-)
+WORKSPACE_DIR = "backend/workspace"   # folder that holds every throwaway run folder, relative to the project root
 
 def run_code(code, dataset_path):                  # code = the AI's Python as text, dataset_path = where the original CSV is
 
