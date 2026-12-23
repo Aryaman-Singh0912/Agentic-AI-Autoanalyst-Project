@@ -42,6 +42,16 @@ def build_fix_message(code, error):                    # needs the code that fai
         "Fix the problem and reply with the complete corrected script."  # the instruction
     )
 
+def build_rework_message(code, complaints):                       # takes the old script and the Auditor's list of complaints
+    complaint_text = "\n".join(f"- {c}" for c in complaints)      # turn the list into lines, each starting with "- "
+    return (                                                      # glue everything into one string and hand it back
+        "A reviewer rejected your previous script. Here it is:\n\n"   # tell Gemini what happened
+        f"{code}\n\n"                                             # the script that was rejected
+        f"REVIEWER COMPLAINTS:\n{complaint_text}\n\n"             # label, then the complaints
+        "Rewrite the complete script so that every complaint is fixed. "   # what we want
+        "Follow all the original rules. Reply with only the Python code."  # keep the same rules and format
+    )
+
 def extract_cleaning_lines(output):                    # takes the sandbox's printed text, gives back a list of cleaning lines
     cleaning = []                                      # start with an empty list to collect matches
     for line in output.split("\n"):                    # cut the text into lines and look at them one at a time
@@ -75,6 +85,13 @@ def data_scientist(state: AnalystState):                         # THE NODE: Lan
     system_prompt = load_system_prompt()                         # read your rules file into a string
     task = build_task_message(state["user_goal"], state["dataset_profile"])  # build this run's job: goal + data summary
     messages = [("system", system_prompt), ("human", task)]      # the conversation so far: rules first, then the job
+
+    verdicts = state.get("audit_verdicts", [])                       # all past verdicts (empty list on the first run)
+    if verdicts and not verdicts[-1]["approved"]:   # latest verdict rejected it, and it's our job to fix
+        previous_code = state["code_history"][-1]["code"]            # the script from the last attempt
+        messages.append(("ai", previous_code))                       # show Gemini its own old script as "its earlier answer"
+        messages.append(("human", build_rework_message(previous_code, verdicts[-1]["complaints"])))   # then the complaints and a rewrite request
+    
     code_history = list(state.get("code_history", []))           # copy of the existing history, or an empty list if none
 
     report = None                                                # will hold the sandbox's latest report
