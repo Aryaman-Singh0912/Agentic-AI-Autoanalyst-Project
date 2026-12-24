@@ -3,6 +3,7 @@ from typing import TypedDict, Any
 class AnalystState(TypedDict):
     user_goal: str #this field holds the goal the user types like "predict which customers will churn"
     dataset_path: str #location of uploaded file path 
+    human_feedback: str      # NEW: what the human typed when they did not approve the plan
     dataset_profile: dict #summary dictionary the profile_dataframe returns 
     plan: Any
     cleaning_log: list #list with one entry per change that the data scientist makes like "dropped 112 duplicate rows"

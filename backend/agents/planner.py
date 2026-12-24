@@ -25,6 +25,15 @@ class Plan(BaseModel):                                       # the blueprint of 
 PLANNER_PROMPT_PATH = "backend/prompts/planner.txt"          # address of the Planner's rules file
 
 
+def build_human_feedback_message(old_plan, feedback):             # builds the text we send to Gemini when the human rejects a plan
+    return (
+        f"YOUR PREVIOUS PLAN:\n{json.dumps(old_plan, indent=2)}\n\n"   # the plan the human just saw, as readable text
+        f"THE HUMAN REVIEWED THIS PLAN AND ASKED FOR CHANGES:\n{feedback}\n\n"   # exactly what the human typed
+        "Write a new plan that follows the human's feedback. "    # the instruction: obey the human
+        "Keep any part of the old plan the human did not complain about."   # do not throw away good steps
+    )
+
+
 def load_planner_prompt():                                   # a recipe that needs no input
     with open(PLANNER_PROMPT_PATH, "r", encoding="utf-8") as f:   # open the rules file for reading; "with" closes it for us
         return f.read()                                      # give back the whole file as one string of text
@@ -58,7 +67,10 @@ def planner(state: AnalystState):                              # the node: LangG
     messages = [("system", system_prompt), ("human", plan_text)]   # rules first, then the job
 
     verdicts = state.get("audit_verdicts", [])                 # all past Auditor verdicts (empty list on the first run)
-    if verdicts and not verdicts[-1]["approved"] and verdicts[-1]["fix_by"] == "planner":   # latest verdict rejected the work AND blamed the plan
+    feedback = state.get("human_feedback", "")              # what the human typed (empty text if they approved)
+    if feedback:                                            # the human asked for changes
+        messages.append(("human", build_human_feedback_message(state["plan"], feedback)))   # show Gemini the old plan + the feedback
+    elif verdicts and not verdicts[-1]["approved"] and verdicts[-1]["fix_by"] == "planner":   # latest verdict rejected the work AND blamed the plan
         old_plan = state["plan"]                               # the plan that got blamed
         messages.append(("ai", json.dumps(old_plan, indent=2)))   # replay the old plan as "its own earlier answer"
         messages.append(("human", build_replan_message(old_plan, verdicts[-1]["complaints"])))   # then the complaints and a request for a new plan

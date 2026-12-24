@@ -1,31 +1,24 @@
-from backend.graph import graph                                   # the compiled graph, now with the Planner in it
+import json                                                       # to print the plan neatly
+from langgraph.types import Command                               # the resume wrapper
+from backend.graph import graph                                   # the compiled graph with the checkpointer
 
-result = graph.invoke({                                           # run the whole graph from START to END
-    "dataset_path": "backend/eval/titanic.csv",                   # the 891-row Titanic file
-    "user_goal": "Predict who survived using the other columns and tell me how accurate it is",   # a goal that needs a model
-})
+config = {"configurable": {"thread_id": "full-test-1"}}           # this run's ID card
 
-plan = result["plan"]                                             # the plan the Planner wrote (a dictionary)
-print("PLAN STEPS:")                                              # heading
-for number, step in enumerate(plan["steps"], start=1):            # go through the steps, numbering from 1
-    print(" ", number, step)                                      # e.g. "  1 Fill missing ages with the median"
-print("TARGET:", plan["target_column"])                           # the column to predict
-print("EXCLUDED:", plan["excluded_columns"])                      # the columns the model must not use
-print()                                                           # blank line for readability
+start = {                                                         # the user's two inputs
+    "dataset_path": "backend/eval/titanic.csv",                   # which CSV
+    "user_goal": "Predict who survived on the Titanic",           # a model goal
+}
 
-print("ATTEMPTS IN code_history:", len(result["code_history"]))   # how many scripts were written in total
-print("ROUNDS OF AUDIT:", len(result["audit_verdicts"]))          # how many times the Auditor gave a verdict
-for number, verdict in enumerate(result["audit_verdicts"], start=1):   # each verdict, numbered from 1
-    print("  verdict", number, "approved:", verdict["approved"])  # True or False
-    for complaint in verdict["complaints"]:                       # each complaint on its own line
-        print("    complaint:", complaint)
-print()                                                           # blank line
+result = graph.invoke(start, config)                              # runs until the human_approval pause
 
-print("MODEL RESULTS:", result["model_results"])                  # the scores the script printed
-print("CLEANING LOG:")                                            # heading
-for line in result["cleaning_log"]:                               # one cleaning line at a time
-    print(" ", line)
+while "__interrupt__" in result:                                  # for every pause the graph makes
+    note = result["__interrupt__"][0].value                       # the note with the plan
+    print("PLAN:", json.dumps(note["plan"], indent=2))            # show the plan
+    print("AUTO-APPROVING")                                       # no typing needed in this test
+    result = graph.invoke(Command(resume="approve"), config)      # resume with "approve"
 
-final_code = result["code_history"][-1]["code"]                   # the last script that was run
-print()                                                           # blank line
-print("'alive' appears in the final script:", "alive" in final_code)   # True would mean the script mentions the excluded column
+print("RETRY COUNTS:", result.get("retry_counts"))                # how many script attempts were needed
+print("AUDIT ROUNDS:", len(result.get("audit_verdicts", [])))     # how many times the Auditor reviewed
+print("LAST VERDICT:", result["audit_verdicts"][-1])              # the final verdict
+print("MODEL RESULTS:", result.get("model_results"))              # train/test scores, if a model was trained
+print("CHARTS:", result.get("charts"))                            # chart file paths
