@@ -23,14 +23,15 @@ def clean_code(text):                                  # takes Gemini's reply (a
     return text.strip()                                # hand back the cleaned code
 
 
-def build_task_message(goal, profile):                 # needs the user's goal (text) and the data summary (dictionary)
+def build_task_message(goal, profile, plan=None):      # needs the goal, the data summary, and (optionally) the Planner's plan
     profile_text = json.dumps(profile, indent=2)       # turn the dictionary into neatly spaced text, because Gemini reads text
+    plan_text = json.dumps(plan, indent=2) if plan else "No plan was given. Decide the steps yourself."   # the plan as text, or a note if there isn't one
     return (                                           # glue everything into one string and hand it back
         f"GOAL: {goal}\n\n"                            # the label, then the goal; \n\n = a blank line after it
         f"DATASET SUMMARY:\n{profile_text}\n\n"        # the label, a new line, the summary text, then a blank line
+        f"PLAN TO FOLLOW:\n{plan_text}\n\n"            # the label, then the plan (steps, target, excluded columns...)
         "Write the Python script now."                 # the final instruction, so Gemini knows to reply with code
     )
-
 
 
 def build_fix_message(code, error):                    # needs the code that failed and the error text from the sandbox
@@ -83,11 +84,13 @@ def extract_model_results(output):                     # takes the sandbox's pri
 def data_scientist(state: AnalystState):                         # THE NODE: LangGraph passes in the whole state
     llm = ChatGoogleGenerativeAI(model=MODEL_NAME)               # create the Gemini connection, using the model from config.py
     system_prompt = load_system_prompt()                         # read your rules file into a string
-    task = build_task_message(state["user_goal"], state["dataset_profile"])  # build this run's job: goal + data summary
+
+    task = build_task_message(state["user_goal"], state["dataset_profile"], state.get("plan"))  # build this run's job: goal + data summary + the plan (None if there isn't one)
+
     messages = [("system", system_prompt), ("human", task)]      # the conversation so far: rules first, then the job
 
     verdicts = state.get("audit_verdicts", [])                       # all past verdicts (empty list on the first run)
-    if verdicts and not verdicts[-1]["approved"]:   # latest verdict rejected it, and it's our job to fix
+    if verdicts and not verdicts[-1]["approved"]:   # latest verdict rejected it
         previous_code = state["code_history"][-1]["code"]            # the script from the last attempt
         messages.append(("ai", previous_code))                       # show Gemini its own old script as "its earlier answer"
         messages.append(("human", build_rework_message(previous_code, verdicts[-1]["complaints"])))   # then the complaints and a rewrite request

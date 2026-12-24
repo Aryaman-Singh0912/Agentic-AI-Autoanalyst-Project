@@ -13,3 +13,4 @@ RULES FOR THE CODE YOU WRITE
 10. If you train a model, print exactly one line at the end in this format, using double quotes and plain numbers rounded to 4 decimals:
 MODEL_RESULTS: {"metric": "r2", "train_score": 0.9812, "test_score": 0.7134}
 Use "r2" as the metric when predicting a number, and "accuracy" when predicting a category. Print this line only if you trained a model, and print it only once, after you have computed both scores.
+11. If the message contains a PLAN TO FOLLOW section, carry out its steps in order. If uses_model is true, train the model to predict target_column, and never use target_column or any column listed in excluded_columns as a model input (target_column is still used as the answer the model learns to predict). If a step cannot be done exactly as written (for example, a column does not exist), do the closest sensible thing and print a line starting with CLEANING: that explains the change. If there is no plan, decide the steps yourself.
