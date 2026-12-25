@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 import streamlit as st
 
-from frontend import screens, report_view, progress
+from frontend import screens, report_view, progress, live_run
 
 st.set_page_config(page_title="AutoAnalyst", page_icon="📊", layout="wide")
 
@@ -18,7 +18,7 @@ def get_graph():
 
 def init_state():
     defaults = {"stage": "input", "thread_id": None, "result": None, "plan_round": 0,
-                "progress": progress.new_progress()}
+                "progress": progress.new_progress(), "pending_run": None}
     for key, value in defaults.items():
         if key not in st.session_state:
             st.session_state[key] = value
@@ -52,7 +52,9 @@ with right:
     progress.show_step_guide()
 
 with left:
-    if stage == "input":
+    if st.session_state.pending_run:
+        live_run.run_pending(graph, diagram_slot)
+    elif stage == "input":
         screens.show_input_screen(graph)
     elif stage == "approval":
         screens.show_approval_screen(graph)
@@ -61,5 +63,5 @@ with left:
             report_view.show_followup_history()
 
 result = st.session_state.result
-if stage == "done" and result is not None and result.get("final_report"):
+if stage == "done" and not st.session_state.pending_run and result is not None and result.get("final_report"):
     report_view.handle_followup_input(graph)                     # the chat box must sit outside the columns

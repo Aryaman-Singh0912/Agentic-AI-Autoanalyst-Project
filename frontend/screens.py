@@ -1,12 +1,6 @@
 import streamlit as st
 
-from frontend import helpers
-
-
-def _after_run(result):                                          # shared: remember the result and pick the next screen
-    st.session_state.result = result
-    st.session_state.stage = "approval" if "__interrupt__" in result else "done"
-    st.rerun()
+from frontend import helpers, progress
 
 
 def show_input_screen(graph):
@@ -20,29 +14,11 @@ def show_input_screen(graph):
         if not goal.strip():
             st.warning("Please type your goal.")
             return
-        thread_id = helpers.new_thread_id()
+        st.session_state.thread_id = helpers.new_thread_id()
+        st.session_state.progress = progress.new_progress()      # a clean tracker for this analysis
         path = helpers.save_upload(uploaded)
-        try:
-            with st.spinner("Reading the data and writing a plan..."):
-                result = helpers.start_analysis(graph, thread_id, path, goal.strip())
-        except Exception as e:
-            st.error(f"Something went wrong: {e}")
-            return
-        st.session_state.thread_id = thread_id
-        _after_run(result)
-
-
-def _resume(graph, answer):
-    message = "Running the analysis. This can take a few minutes..." if answer == "approve" else "Updating the plan..."
-    try:
-        with st.spinner(message):
-            result = helpers.resume_analysis(graph, st.session_state.thread_id, answer)
-    except Exception as e:
-        st.error(f"Something went wrong: {e}")
-        return
-    if answer != "approve":
-        st.session_state.plan_round += 1                         # new key for the feedback box, so it starts empty
-    _after_run(result)
+        st.session_state.pending_run = {"mode": "start", "path": path, "goal": goal.strip()}
+        st.rerun()
 
 
 def show_approval_screen(graph):
@@ -65,10 +41,13 @@ def show_approval_screen(graph):
 
     st.divider()
     if st.button("Approve plan", type="primary"):
-        _resume(graph, "approve")
+        st.session_state.pending_run = {"mode": "resume", "answer": "approve"}
+        st.rerun()
     feedback = st.text_area("Want changes? Describe them here", key=f"plan_feedback_{st.session_state.plan_round}")
     if st.button("Send feedback"):
         if not feedback.strip():
             st.warning("Please type your feedback first.")
         else:
-            _resume(graph, feedback.strip())
+            st.session_state.plan_round += 1                     # new key for the feedback box, so it starts empty
+            st.session_state.pending_run = {"mode": "resume", "answer": feedback.strip()}
+            st.rerun()
