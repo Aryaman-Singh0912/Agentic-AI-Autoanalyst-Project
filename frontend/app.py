@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 
 import streamlit as st
 
-from frontend import screens
+from frontend import screens, report_view, progress
 
 st.set_page_config(page_title="AutoAnalyst", page_icon="📊", layout="wide")
 
@@ -17,7 +17,8 @@ def get_graph():
 
 
 def init_state():
-    defaults = {"stage": "input", "thread_id": None, "result": None, "plan_round": 0}
+    defaults = {"stage": "input", "thread_id": None, "result": None, "plan_round": 0,
+                "progress": progress.new_progress()}
     for key, value in defaults.items():
         if key not in st.session_state:
             st.session_state[key] = value
@@ -41,9 +42,24 @@ st.title("AutoAnalyst")
 graph = get_graph()
 stage = st.session_state.stage
 
-if stage == "input":
-    screens.show_input_screen(graph)
-elif stage == "approval":
-    screens.show_approval_screen(graph)
-else:
-    st.success("Analysis finished. (The results page comes in the next commit.)")
+left, right = st.columns([3, 2], gap="large")
+
+with right:
+    st.markdown("#### How AutoAnalyst works")
+    progress.show_legend()
+    diagram_slot = st.empty()
+    progress.draw_diagram(diagram_slot, st.session_state.progress)
+    progress.show_step_guide()
+
+with left:
+    if stage == "input":
+        screens.show_input_screen(graph)
+    elif stage == "approval":
+        screens.show_approval_screen(graph)
+    else:
+        if report_view.show_results_screen():
+            report_view.show_followup_history()
+
+result = st.session_state.result
+if stage == "done" and result is not None and result.get("final_report"):
+    report_view.handle_followup_input(graph)                     # the chat box must sit outside the columns
