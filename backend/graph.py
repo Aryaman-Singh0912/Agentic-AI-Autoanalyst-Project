@@ -8,7 +8,7 @@ from backend.agents.planner import planner                  # the Planner node f
 from langgraph.types import interrupt   # the pause tool you used in try_pause.py
 from langgraph.checkpoint.memory import MemorySaver   # the in-memory save slot, same one as try_pause.py
 from backend.agents.reporter import finalize_report        
-
+from backend.agents.followup import followup               # the follow-up node we just wrote in followup.py
 
 def human_approval(state: AnalystState):                  # a node, like every other node
     answer = interrupt({"plan": state["plan"]})           # FIRST line: pause and hand the plan out
@@ -16,6 +16,12 @@ def human_approval(state: AnalystState):                  # a node, like every o
     if answer.lower() == "approve":                       # the human said approve (any capitalisation)
         return {"human_feedback": ""}                     # clear the feedback box, nothing to fix
     return {"human_feedback": answer}                     # anything else is feedback: store it
+
+
+def route_at_start(state: AnalystState):                  # a router for the very first step; returns a node name
+    if state.get("followup_question", ""):                # text in this box means the user asked a follow-up question
+        return "followup"                                 # answer it from the saved facts
+    return "load_and_profile_data"                        # no question means a normal new analysis
 
 
 def route_after_approval(state: AnalystState):            # a router: returns the NAME of the next node
@@ -48,6 +54,7 @@ def route_after_data_scientist(state: AnalystState):      # decides where to go 
 
 
 builder = StateGraph(AnalystState)
+builder.add_node("followup", followup)                    # register the follow-up node under the name "followup"
 builder.add_node("human_approval", human_approval)   # name the graph uses, then the function
 builder.add_node("load_and_profile_data", load_and_profile_data)
 builder.add_node("data_scientist", data_scientist)             # add a second box: (its label, the function it runs)
@@ -56,12 +63,14 @@ builder.add_node("auditor", auditor)                    # register the Auditor u
 
 builder.add_node("finalize_report", finalize_report)       # register the report node under the name "finalize_report"
 
-builder.add_edge(START, "load_and_profile_data")              # arrow: start ──> profiling box
-builder.add_edge("load_and_profile_data", "planner")          # arrow: profiling box ──> Planner
+builder.add_conditional_edges(START, route_at_start)      # at the very start, ask route_at_start which way to go
+builder.add_edge("load_and_profile_data", "planner")
 builder.add_edge("planner", "human_approval")        # the plan now goes to the human first
+
 builder.add_conditional_edges("human_approval", route_after_approval)   # after approval, ask the router where to go
 builder.add_conditional_edges("data_scientist", route_after_data_scientist)   # after the Data Scientist, ask the router: auditor, or END if every attempt crashed
 builder.add_conditional_edges("auditor", route_after_audit)   # after the Auditor, ask route_after_audit where to go
 builder.add_edge("finalize_report", END)                   # after the report is written, the run is finished
+builder.add_edge("followup", END)                         # after the answer is written, the run is finished
 
 graph = builder.compile(checkpointer=MemorySaver())   # compile the graph WITH a save slot so it can pause and resume
