@@ -105,13 +105,10 @@ def data_scientist(state: AnalystState):                         # THE NODE: Lan
         code = clean_code(response.text)                         # take the reply text and strip any ``` fences
         report = run_code(code, state["dataset_path"])           # run that code in the sandbox, get the report back
 
-        code_history.append({                                    # record this attempt, whether it worked or not
-            "attempt": attempt,                                  # which try this was
-            "code": code,                                        # the script Gemini wrote
-            "success": report["success"],                        # True or False
-            "output": report["output"],                          # what the script printed
-            "error": report["error"],                            # the error text (empty if it worked)
-        })
+        code_history.append({"attempt": attempt, "code": code, "success": report["success"],
+                             "output": report["output"], "error": report["error"],
+                             "run_dir": report.get("run_dir", "")})
+        
 
         if report["success"]:                                    # did the script finish cleanly?
             break                                                # yes: leave the loop, no more retries needed

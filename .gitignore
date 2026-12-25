@@ -3,3 +3,4 @@ venv/
 backend/workspace/
 __pycache__/
 *.pyc
+backend/uploads/
