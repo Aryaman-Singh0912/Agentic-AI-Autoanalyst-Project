@@ -7,7 +7,7 @@ from backend.config import MAX_REJECTION_ROUNDS
 from backend.agents.planner import planner                  # the Planner node function we wrote in planner.py
 from langgraph.types import interrupt   # the pause tool you used in try_pause.py
 from langgraph.checkpoint.memory import MemorySaver   # the in-memory save slot, same one as try_pause.py
-
+from backend.agents.reporter import finalize_report        
 
 
 def human_approval(state: AnalystState):                  # a node, like every other node
@@ -29,15 +29,15 @@ def load_and_profile_data(state: AnalystState):
     profile = profile_dataframe(df)
     return {"dataset_profile": profile}
 
-def route_after_audit(state: AnalystState):                  # decides where to go after the Auditor; returns a node name or END
+def route_after_audit(state: AnalystState):                  # decides where to go after the Auditor; returns a node name
     verdicts = state["audit_verdicts"]                       # the list of all verdicts so far
     latest = verdicts[-1]                                    # the newest verdict (the one just made)
     if latest["approved"]:                                   # the Auditor is happy
-        return END                                           # finish
+        return "finalize_report"                             # CHANGED: write the report instead of stopping
     if len(verdicts) >= MAX_REJECTION_ROUNDS:                # rejected, but we've already had 3 verdicts
-        return END                                           # give up and finish (warning comes later)
-    if latest["fix_by"] == "planner":                        # NEW: the Auditor says the plan itself is the problem
-        return "planner"                                     # NEW: send the work back to the Planner
+        return "finalize_report"                             # CHANGED: write the report anyway (it will carry a warning)
+    if latest["fix_by"] == "planner":                        # the Auditor says the plan itself is the problem
+        return "planner"                                     # send the work back to the Planner
     return "data_scientist"                                  # otherwise: send it back to the Data Scientist
 
 def route_after_data_scientist(state: AnalystState):      # decides where to go after the Data Scientist
@@ -54,11 +54,14 @@ builder.add_node("data_scientist", data_scientist)             # add a second bo
 builder.add_node("planner", planner)                        # register the Planner under the name "planner"
 builder.add_node("auditor", auditor)                    # register the Auditor under the name "auditor"
 
+builder.add_node("finalize_report", finalize_report)       # register the report node under the name "finalize_report"
+
 builder.add_edge(START, "load_and_profile_data")              # arrow: start ──> profiling box
 builder.add_edge("load_and_profile_data", "planner")          # arrow: profiling box ──> Planner
 builder.add_edge("planner", "human_approval")        # the plan now goes to the human first
 builder.add_conditional_edges("human_approval", route_after_approval)   # after approval, ask the router where to go
 builder.add_conditional_edges("data_scientist", route_after_data_scientist)   # after the Data Scientist, ask the router: auditor, or END if every attempt crashed
 builder.add_conditional_edges("auditor", route_after_audit)   # after the Auditor, ask route_after_audit where to go
+builder.add_edge("finalize_report", END)                   # after the report is written, the run is finished
 
 graph = builder.compile(checkpointer=MemorySaver())   # compile the graph WITH a save slot so it can pause and resume

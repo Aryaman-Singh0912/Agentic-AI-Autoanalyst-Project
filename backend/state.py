@@ -1,4 +1,8 @@
 from typing import TypedDict, Any
+import operator                                          # gives us operator.add, Python's "+" as a function
+from typing import TypedDict, Any, Annotated             # Annotated lets us attach an update rule to a box
+
+
 
 class AnalystState(TypedDict):
     user_goal: str #this field holds the goal the user types like "predict which customers will churn"
@@ -14,4 +18,5 @@ class AnalystState(TypedDict):
     retry_counts: dict #tally of how many times things have been retried 
     report_draft: str #first version of the plain string report as text
     final_report: str #approved version that the user sees and downloads
-    conversation_memory: list #follow up questions and answers
+    conversation_memory: Annotated[list, operator.add]   # list of past Q&A pairs; new items get APPENDED, not replaced
+    followup_question: str                               # the question the user asks AFTER the report; "" means no follow-up

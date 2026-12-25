@@ -22,3 +22,6 @@ print("AUDIT ROUNDS:", len(result.get("audit_verdicts", [])))     # how many tim
 print("LAST VERDICT:", result["audit_verdicts"][-1])              # the final verdict
 print("MODEL RESULTS:", result.get("model_results"))              # train/test scores, if a model was trained
 print("CHARTS:", result.get("charts"))                            # chart file paths
+
+print("\nFINAL REPORT:\n")                                      # a blank line, a heading, then another blank line
+print(result["final_report"])                                    # the report text that finalize_report saved in the state
