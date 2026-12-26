@@ -118,7 +118,7 @@ DEFS = (
 
 CSS = (
     "html,body{margin:0;background:transparent;overflow:hidden;}"
-    "svg{width:100%;height:auto;display:block;}"
+    "svg{width:100%;max-width:810px;height:auto;display:block;margin:0 auto;}"
     ".node{cursor:help;}"
     ".node:hover rect,.node:hover ellipse{filter:brightness(1.3);}"
     ".node.active rect,.node.active ellipse{animation:pulse 1.3s ease-in-out infinite;"

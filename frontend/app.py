@@ -39,6 +39,11 @@ st.markdown("""
 [data-testid="stSidebar"] > div:first-child {
     width: 230px !important;
 }
+[data-stale="true"],
+.stale-element {
+    opacity: 1 !important;
+    transition: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
