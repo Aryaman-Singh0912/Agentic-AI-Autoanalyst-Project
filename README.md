@@ -5,7 +5,7 @@
 ![Components](https://img.shields.io/badge/Components-LangChain-1C3C3C?labelColor=555&logo=langchain&logoColor=white)
 ![AI](https://img.shields.io/badge/AI-Gemini-8E75B2?labelColor=555&logo=googlegemini&logoColor=white)
 ![Data](https://img.shields.io/badge/Data-pandas%20%2B%20scikit--learn-150458?labelColor=555&logo=pandas&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?labelColor=555&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?labelColor=555&logo=python&logoColor=white)
 
 A multi-agent data scientist: upload a CSV, state a goal in plain English, approve an AI-made plan, and a team of three AI agents (Planner, Data Scientist, Auditor) cleans the data, analyses it, trains a simple model, checks its own work for mistakes like overfitting and data leakage, and delivers a plain-English report with charts.
 
