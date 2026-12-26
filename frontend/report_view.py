@@ -2,8 +2,7 @@ import os
 
 import streamlit as st
 
-from frontend import helpers
-
+from frontend import helpers, limits
 
 def show_results_screen():                                       # returns True if a report was shown
     state = st.session_state.result
@@ -54,8 +53,12 @@ def show_followup_history():                                     # the earlier q
         with st.chat_message("assistant"):
             st.write(pair["answer"])
 
-def handle_followup_input(graph):                                # the chat box itself (top level, not in a column)
+def handle_followup_input(graph):
     question = st.chat_input("Ask about this analysis")
     if question:
+        blocked = limits.take("followup")
+        if blocked:
+            st.error(blocked)
+            return
         st.session_state.pending_run = {"mode": "followup", "question": question}
         st.rerun()

@@ -39,13 +39,19 @@ st.markdown("""
 [data-testid="stSidebar"] > div:first-child {
     width: 230px !important;
 }
-[data-stale="true"],
-.stale-element {
-    opacity: 1 !important;
-    transition: none !important;
-}
 </style>
 """, unsafe_allow_html=True)
+try:
+    for _key in ("GOOGLE_API_KEY", "AUTOANALYST_PUBLIC", "DAILY_RUN_LIMIT", "DAILY_FOLLOWUP_LIMIT",
+                 "PER_VISITOR_RUN_LIMIT", "PER_VISITOR_FOLLOWUP_LIMIT"):
+        if _key in st.secrets:
+            os.environ[_key] = str(st.secrets[_key])
+except Exception:
+    pass                                                         # no secrets on your own computer: that is fine
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _folder in ("backend/uploads", "backend/workspace"):         # these are gitignored, so create them on a fresh server
+    os.makedirs(os.path.join(ROOT, _folder), exist_ok=True)
 
 
 @st.cache_resource                                               # build the graph ONCE, so its MemorySaver survives reruns
@@ -63,8 +69,10 @@ def init_state():
 
 
 def reset():
+    keep = {k: st.session_state[k] for k in ("_visitor_id",) if k in st.session_state}
     for key in list(st.session_state.keys()):
         del st.session_state[key]
+    st.session_state.update(keep)
 
 
 init_state()

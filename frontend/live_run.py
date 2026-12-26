@@ -230,8 +230,16 @@ def run_pending(graph, diagram_slot):                            # runs the step
 
     st.subheader(title)
     st.caption("⚠️ Don't click anything until this finishes. A click stops the run.")
+    if mode == "resume" and st.session_state.get("result"):
+        plan = helpers.get_pause_plan(st.session_state.result)
+        if plan:
+            with st.expander("The plan"):
+                for i, step in enumerate(plan["steps"], start=1):
+                    st.markdown(f"{i}. {step}")
     now_slot = st.empty()
     log_slot = st.empty()
+    for _ in range(40):                                          # blank out leftovers from the previous screen
+        st.empty()
     _render_panel(now_slot, log_slot, prog)
     progress.draw_diagram(diagram_slot, prog)
 

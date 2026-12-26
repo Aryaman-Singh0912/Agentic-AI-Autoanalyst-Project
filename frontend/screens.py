@@ -1,18 +1,22 @@
 import streamlit as st
 
-from frontend import helpers, progress
-
+from frontend import helpers, progress, limits
 
 def show_input_screen(graph):
     st.subheader("1. Upload your data and describe your goal")
     uploaded = st.file_uploader("CSV file (max 20 MB)", type=["csv"])
     goal = st.text_area("What do you want to find out?", placeholder="e.g. Predict which customers will churn")
+    st.caption(limits.remaining_text())
     if st.button("Start analysis", type="primary"):
         if uploaded is None:
             st.warning("Please upload a CSV file first.")
             return
         if not goal.strip():
             st.warning("Please type your goal.")
+            return
+        blocked = limits.take("analysis")
+        if blocked:
+            st.error(blocked)
             return
         st.session_state.thread_id = helpers.new_thread_id()
         st.session_state.progress = progress.new_progress()      # a clean tracker for this analysis

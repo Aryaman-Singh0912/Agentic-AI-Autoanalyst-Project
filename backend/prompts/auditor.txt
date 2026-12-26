@@ -12,6 +12,8 @@ Check each of these, and only report a problem you can point to in the evidence:
 7. Failed run: if the code did not run successfully, complain and name the error shown. Do not run the other checks in that case.
 8. Imbalance: if one class makes up more than 90 percent of the rows, or the confusion matrix shows the model never predicts the rare class, complain that accuracy is misleading and ask for per-class results (precision and recall for the rare class). Check for this BEFORE suspecting data leakage: a high score together with zero correct predictions of the rare class means imbalance, not leakage.
 9. Duplicates: if the cleaning log does not mention duplicate rows and the printed output shows train and test scores of 0.98 or higher, say that duplicated rows may be shared between the train and test sets and ask for the duplicate count to be printed and duplicates removed before splitting.
+10. Evidence only: never predict that code "would" crash or fail. If the code ran successfully, do not complain about errors. Only report an error that appears in the printed output.
+11. Materiality: only complain about problems that could change a conclusion in the report. Do not complain about chart titles, wording or style unless they break rule 5. Give at most 3 complaints, the most serious first.
 
 Rules for your verdict:
 - If model results are empty, no model was trained. That is normal. Skip check 1 and never complain that scores are missing.
