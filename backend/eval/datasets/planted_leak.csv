@@ -1,0 +1,601 @@
+tenure_months,monthly_charges,contract,support_calls,churned,cancelled_status
+26,25.95,One year,5,Yes,cancelled
+71,28.63,One year,2,No,active
+65,49.47,One year,3,No,active
+20,41.48,Month-to-month,2,No,active
+30,61.4,Month-to-month,1,No,active
+14,83.06,One year,0,No,active
+14,88.75,Month-to-month,6,Yes,cancelled
+27,115.24,Month-to-month,2,No,active
+31,69.43,One year,2,No,active
+26,73.86,Month-to-month,2,No,active
+53,69.38,Month-to-month,2,No,active
+11,78.01,Month-to-month,4,Yes,cancelled
+35,79.96,Month-to-month,6,No,active
+64,93.05,One year,1,No,active
+53,92.96,Month-to-month,0,No,active
+15,82.98,Two year,1,Yes,cancelled
+18,107.75,Month-to-month,1,Yes,cancelled
+67,70.67,Month-to-month,0,No,active
+42,54.71,Month-to-month,4,Yes,cancelled
+64,58.8,Two year,1,No,active
+63,67.35,Month-to-month,1,No,active
+32,42.91,One year,0,No,active
+39,54.67,Two year,2,Yes,cancelled
+27,41.5,Month-to-month,3,No,active
+46,78.6,Month-to-month,2,No,active
+47,78.85,One year,0,No,active
+49,25.78,Two year,1,No,active
+62,53.65,Month-to-month,3,No,active
+54,115.63,Two year,1,No,active
+8,85.74,One year,4,No,active
+26,81.36,Two year,3,No,active
+42,53.39,Month-to-month,3,No,active
+46,77.18,Month-to-month,3,Yes,cancelled
+63,69.64,Month-to-month,3,Yes,cancelled
+30,50.08,Two year,3,No,active
+60,57.66,Month-to-month,4,No,active
+29,58.22,One year,0,No,active
+11,32.78,Month-to-month,1,No,active
+35,36.91,Month-to-month,5,No,active
+11,65.01,Month-to-month,2,No,active
+30,48.8,One year,3,No,active
+18,62.48,Month-to-month,2,Yes,cancelled
+2,29.86,Two year,4,Yes,cancelled
+48,90.03,One year,0,No,active
+54,122.01,Two year,3,No,active
+10,95.68,One year,2,Yes,cancelled
+43,98.26,One year,3,Yes,cancelled
+37,85.65,One year,1,No,active
+10,76.64,Month-to-month,2,Yes,cancelled
+44,72.16,Month-to-month,3,No,active
+19,47.14,Two year,2,No,active
+60,87.25,Month-to-month,0,No,active
+44,85.77,Month-to-month,3,Yes,cancelled
+9,58.42,One year,0,No,active
+38,83.15,Two year,3,No,active
+9,52.65,Month-to-month,2,Yes,cancelled
+53,54.24,Two year,3,No,active
+22,89.38,Month-to-month,1,No,active
+36,80.76,Month-to-month,0,No,active
+51,64.2,Two year,1,No,active
+61,61.31,Month-to-month,1,No,active
+37,74.37,One year,0,No,active
+6,24.11,Two year,2,No,active
+19,51.06,Month-to-month,2,Yes,cancelled
+45,38.37,Month-to-month,1,No,active
+4,70.3,Two year,3,No,active
+27,97.22,One year,2,No,active
+24,81.93,Two year,0,No,active
+23,57.21,Two year,2,No,active
+69,52.34,One year,0,No,active
+68,51.15,Month-to-month,2,No,active
+65,119.99,Month-to-month,1,No,active
+63,71.7,Month-to-month,2,No,active
+65,74.99,Month-to-month,4,No,active
+14,20.0,Two year,0,No,active
+29,40.48,Two year,1,No,active
+5,68.9,Two year,3,Yes,cancelled
+58,57.55,Two year,1,No,active
+63,73.33,Month-to-month,4,No,active
+3,73.0,Month-to-month,5,Yes,cancelled
+13,85.01,Month-to-month,2,No,active
+13,23.27,One year,3,No,active
+67,42.37,Two year,1,No,active
+57,67.51,Two year,2,No,active
+20,53.81,Two year,2,No,active
+4,62.24,Month-to-month,2,Yes,cancelled
+30,72.73,Month-to-month,0,No,active
+43,51.38,Month-to-month,3,No,active
+4,74.81,One year,5,Yes,cancelled
+34,83.6,Month-to-month,2,No,active
+39,71.63,Two year,3,Yes,cancelled
+71,88.02,Month-to-month,4,No,active
+14,20.0,One year,5,No,active
+14,55.35,Two year,2,No,active
+32,92.31,Month-to-month,2,No,active
+24,48.39,One year,1,No,active
+67,45.0,Two year,1,No,active
+57,66.84,Two year,2,No,active
+19,69.57,Month-to-month,2,Yes,cancelled
+25,56.63,One year,0,No,active
+46,116.09,Month-to-month,2,No,active
+63,77.16,Month-to-month,2,No,active
+15,47.43,Month-to-month,2,Yes,cancelled
+22,34.01,One year,1,No,active
+44,80.14,Month-to-month,0,Yes,cancelled
+62,46.84,One year,1,No,active
+21,123.82,Month-to-month,2,Yes,cancelled
+34,80.7,Month-to-month,0,No,active
+50,84.0,One year,2,No,active
+31,76.22,Month-to-month,3,No,active
+56,98.04,Month-to-month,2,No,active
+38,20.0,Month-to-month,2,No,active
+64,39.92,Month-to-month,4,No,active
+44,95.85,Month-to-month,4,No,active
+67,107.51,Two year,2,No,active
+62,39.12,One year,2,No,active
+18,24.53,Month-to-month,3,Yes,cancelled
+65,74.19,Month-to-month,0,No,active
+10,82.14,Two year,3,Yes,cancelled
+21,73.68,Month-to-month,2,Yes,cancelled
+4,68.51,Month-to-month,3,Yes,cancelled
+8,23.7,Month-to-month,2,No,active
+52,60.62,One year,2,No,active
+8,64.35,One year,1,No,active
+14,56.29,Month-to-month,3,No,active
+30,22.03,Month-to-month,2,No,active
+58,84.62,One year,1,No,active
+59,91.64,Month-to-month,3,Yes,cancelled
+70,50.13,Month-to-month,5,No,active
+4,65.35,Two year,3,No,active
+11,57.58,Month-to-month,2,Yes,cancelled
+29,57.82,Month-to-month,1,No,active
+21,82.33,One year,1,No,active
+7,82.93,One year,3,No,active
+38,96.87,Month-to-month,6,No,active
+34,96.35,Month-to-month,1,No,active
+31,65.7,Month-to-month,3,Yes,cancelled
+2,141.05,Month-to-month,4,Yes,cancelled
+31,108.75,Month-to-month,5,Yes,cancelled
+33,53.55,Month-to-month,1,No,active
+16,73.16,Month-to-month,4,No,active
+58,20.35,Month-to-month,3,No,active
+65,70.68,Month-to-month,3,No,active
+67,111.84,One year,4,No,active
+50,139.53,One year,0,Yes,cancelled
+49,66.97,Two year,1,Yes,cancelled
+12,78.37,One year,1,No,active
+29,85.13,One year,3,Yes,cancelled
+1,119.49,Month-to-month,4,Yes,cancelled
+41,45.43,One year,2,No,active
+55,136.39,Month-to-month,1,No,active
+49,62.07,Two year,2,No,active
+2,40.75,Two year,1,No,active
+41,62.12,Month-to-month,2,Yes,cancelled
+64,49.76,Two year,2,No,active
+8,80.48,One year,2,Yes,cancelled
+39,28.69,One year,3,No,active
+19,73.54,Month-to-month,0,No,active
+67,86.6,Month-to-month,1,No,active
+40,107.07,Two year,1,No,active
+56,87.02,Month-to-month,2,No,active
+38,105.53,Month-to-month,2,No,active
+65,54.86,Month-to-month,4,No,active
+21,79.85,Month-to-month,0,Yes,cancelled
+54,20.0,One year,3,No,active
+31,67.15,One year,1,No,active
+42,79.67,Two year,3,No,active
+50,81.93,One year,0,Yes,cancelled
+13,30.65,One year,1,No,active
+63,60.25,Two year,3,No,active
+53,63.73,Month-to-month,3,No,active
+30,59.27,One year,3,No,active
+43,88.13,Two year,2,Yes,cancelled
+48,64.58,One year,3,No,active
+33,72.48,One year,2,No,active
+46,57.76,Month-to-month,5,Yes,cancelled
+41,96.62,Month-to-month,2,Yes,cancelled
+57,98.48,One year,3,No,active
+17,62.29,One year,1,No,active
+1,141.26,Month-to-month,3,Yes,cancelled
+30,50.84,Month-to-month,2,No,active
+60,95.18,Month-to-month,0,No,active
+9,46.22,Month-to-month,0,No,active
+63,89.33,Month-to-month,2,No,active
+30,87.38,Month-to-month,1,No,active
+16,44.71,Month-to-month,4,Yes,cancelled
+34,66.73,Month-to-month,1,Yes,cancelled
+59,116.69,Two year,3,Yes,cancelled
+62,49.64,Month-to-month,1,No,active
+45,80.05,One year,3,No,active
+38,78.39,Month-to-month,1,Yes,cancelled
+59,68.94,Month-to-month,1,No,active
+66,26.72,Month-to-month,3,No,active
+58,90.72,Month-to-month,3,No,active
+70,70.29,Month-to-month,1,No,active
+60,97.6,Month-to-month,4,No,active
+4,75.79,Month-to-month,0,Yes,cancelled
+2,71.61,One year,2,No,active
+43,79.31,Month-to-month,0,No,active
+69,45.31,Month-to-month,0,No,active
+22,108.95,Two year,2,Yes,cancelled
+70,60.61,Month-to-month,2,No,active
+62,60.94,Month-to-month,3,Yes,cancelled
+11,102.31,One year,1,Yes,cancelled
+36,76.18,One year,2,No,active
+16,64.09,One year,1,No,active
+6,80.35,Two year,1,No,active
+50,85.65,Month-to-month,3,No,active
+16,67.04,Month-to-month,1,No,active
+41,93.06,Two year,0,No,active
+49,38.24,One year,1,No,active
+32,76.55,Two year,1,No,active
+6,90.01,One year,3,No,active
+5,85.54,Month-to-month,1,No,active
+28,20.0,One year,2,No,active
+4,66.84,Month-to-month,0,No,active
+63,39.65,Month-to-month,1,No,active
+12,102.14,Month-to-month,2,Yes,cancelled
+3,60.23,Month-to-month,2,Yes,cancelled
+11,99.37,One year,2,No,active
+51,39.57,One year,1,No,active
+43,79.77,Two year,1,No,active
+49,70.2,Month-to-month,1,Yes,cancelled
+25,139.1,Month-to-month,2,Yes,cancelled
+24,99.45,Month-to-month,2,Yes,cancelled
+49,97.85,Month-to-month,0,No,active
+9,120.7,Month-to-month,1,Yes,cancelled
+29,77.09,Month-to-month,4,Yes,cancelled
+8,67.51,One year,5,No,active
+31,64.66,Month-to-month,0,No,active
+70,78.2,One year,3,No,active
+62,20.0,Month-to-month,4,No,active
+49,70.06,Month-to-month,3,Yes,cancelled
+48,75.67,Two year,5,No,active
+28,66.1,Month-to-month,4,No,active
+51,31.73,Month-to-month,6,Yes,cancelled
+61,66.25,Two year,3,No,active
+41,31.66,Month-to-month,2,No,active
+8,114.34,Month-to-month,4,Yes,cancelled
+50,63.57,Month-to-month,0,No,active
+10,20.0,One year,3,No,active
+24,64.84,One year,3,No,active
+15,92.38,One year,0,No,active
+4,74.4,Two year,2,Yes,cancelled
+55,47.15,Month-to-month,3,No,active
+47,53.04,Month-to-month,0,No,active
+30,62.83,Two year,3,Yes,cancelled
+28,59.01,Month-to-month,1,Yes,cancelled
+47,38.51,Two year,3,No,active
+39,68.31,Two year,1,No,active
+17,36.66,Two year,1,No,active
+35,93.73,Month-to-month,2,Yes,cancelled
+56,96.78,One year,3,No,active
+40,44.92,Two year,3,No,active
+58,52.08,Month-to-month,2,No,active
+37,59.42,One year,2,No,active
+30,69.21,Month-to-month,1,No,active
+54,76.42,Month-to-month,4,No,active
+16,81.58,Two year,0,No,active
+46,80.99,Two year,1,No,active
+46,108.85,Month-to-month,1,No,active
+20,71.51,Month-to-month,2,Yes,cancelled
+19,37.44,One year,4,No,active
+7,29.77,Month-to-month,1,Yes,cancelled
+11,110.89,One year,2,Yes,cancelled
+7,82.74,One year,2,No,active
+45,75.16,Month-to-month,3,No,active
+9,81.23,One year,3,Yes,cancelled
+37,74.01,Month-to-month,3,Yes,cancelled
+9,80.83,Month-to-month,4,No,active
+57,60.69,Two year,4,No,active
+49,96.38,Month-to-month,1,No,active
+22,56.88,Month-to-month,1,No,active
+53,47.42,One year,2,No,active
+17,27.73,Month-to-month,1,No,active
+46,64.06,Month-to-month,0,No,active
+47,101.69,Two year,3,No,active
+32,58.57,Month-to-month,4,No,active
+51,35.54,Month-to-month,2,No,active
+69,77.12,Month-to-month,2,No,active
+30,53.72,One year,1,No,active
+21,108.71,Month-to-month,3,No,active
+32,96.86,Two year,0,No,active
+41,38.23,Month-to-month,2,Yes,cancelled
+9,65.65,One year,3,No,active
+70,51.12,Two year,1,Yes,cancelled
+34,40.99,One year,0,No,active
+70,68.6,One year,2,No,active
+70,90.46,Month-to-month,2,No,active
+5,67.96,Month-to-month,1,Yes,cancelled
+9,57.1,Month-to-month,3,No,active
+14,20.0,Month-to-month,1,No,active
+41,53.35,Month-to-month,2,Yes,cancelled
+26,83.8,One year,1,Yes,cancelled
+2,36.45,Month-to-month,4,Yes,cancelled
+41,102.06,Two year,7,Yes,cancelled
+24,55.41,One year,2,No,active
+61,74.84,Month-to-month,1,No,active
+55,60.02,Month-to-month,0,No,active
+61,40.59,One year,1,No,active
+41,81.01,Month-to-month,1,No,active
+51,55.05,Month-to-month,4,No,active
+6,49.17,Month-to-month,3,Yes,cancelled
+55,20.0,One year,6,Yes,cancelled
+33,102.57,Month-to-month,0,No,active
+1,70.15,Month-to-month,1,Yes,cancelled
+6,97.66,Month-to-month,0,No,active
+23,85.5,Month-to-month,2,Yes,cancelled
+27,97.66,Month-to-month,2,No,active
+16,55.9,One year,0,No,active
+56,35.69,One year,3,No,active
+33,89.07,Month-to-month,3,No,active
+19,73.25,Two year,1,No,active
+49,58.34,One year,3,No,active
+33,88.57,Month-to-month,2,Yes,cancelled
+57,77.7,Two year,1,Yes,cancelled
+37,85.97,One year,3,No,active
+54,44.44,Month-to-month,2,No,active
+62,94.44,Month-to-month,2,Yes,cancelled
+6,69.88,Two year,3,Yes,cancelled
+9,97.12,Month-to-month,3,Yes,cancelled
+53,94.21,Month-to-month,2,Yes,cancelled
+40,87.16,Two year,3,No,active
+18,67.22,Two year,5,Yes,cancelled
+3,87.74,One year,4,Yes,cancelled
+69,97.77,Month-to-month,1,No,active
+7,85.17,Month-to-month,3,Yes,cancelled
+34,75.06,Two year,1,No,active
+16,87.8,One year,1,Yes,cancelled
+29,56.86,Two year,4,Yes,cancelled
+52,107.85,Month-to-month,0,Yes,cancelled
+37,27.95,Two year,2,No,active
+3,70.86,Month-to-month,1,Yes,cancelled
+7,59.85,Month-to-month,2,Yes,cancelled
+69,53.98,Two year,2,No,active
+19,77.63,Month-to-month,1,No,active
+31,41.86,One year,0,No,active
+57,123.8,One year,3,Yes,cancelled
+61,36.2,Two year,0,No,active
+21,46.22,Month-to-month,2,No,active
+16,43.86,Month-to-month,0,Yes,cancelled
+32,74.96,One year,0,No,active
+25,95.36,Two year,1,No,active
+51,83.15,Two year,3,No,active
+53,106.81,Month-to-month,2,No,active
+19,49.32,One year,0,No,active
+28,86.47,Month-to-month,0,Yes,cancelled
+53,62.41,Month-to-month,0,No,active
+37,75.7,Month-to-month,1,No,active
+40,97.72,Month-to-month,2,No,active
+59,27.69,Month-to-month,1,No,active
+47,119.78,Month-to-month,2,No,active
+47,66.37,Month-to-month,0,No,active
+35,29.83,Two year,2,No,active
+61,52.68,Month-to-month,3,No,active
+2,72.56,Two year,1,Yes,cancelled
+7,52.67,Two year,5,No,active
+49,20.0,Month-to-month,6,Yes,cancelled
+44,72.42,One year,3,Yes,cancelled
+21,51.96,Month-to-month,3,Yes,cancelled
+44,86.28,Month-to-month,3,No,active
+8,43.29,One year,2,No,active
+44,126.54,One year,3,No,active
+27,82.84,Month-to-month,0,No,active
+43,74.92,Two year,1,No,active
+25,85.58,One year,0,No,active
+53,24.46,Month-to-month,6,No,active
+9,57.58,Month-to-month,5,Yes,cancelled
+61,114.58,Two year,1,No,active
+36,62.0,Two year,1,No,active
+17,68.43,One year,0,No,active
+70,58.34,One year,0,No,active
+8,106.61,Month-to-month,6,Yes,cancelled
+39,63.88,Month-to-month,1,No,active
+6,38.7,Two year,3,No,active
+65,134.47,One year,0,Yes,cancelled
+12,35.62,Month-to-month,1,Yes,cancelled
+19,67.57,One year,3,No,active
+48,48.96,Month-to-month,1,No,active
+64,52.46,Month-to-month,1,No,active
+30,43.5,One year,3,Yes,cancelled
+19,56.5,Month-to-month,2,Yes,cancelled
+26,94.6,Month-to-month,1,Yes,cancelled
+67,22.45,Month-to-month,1,No,active
+66,101.52,Month-to-month,4,Yes,cancelled
+9,97.21,Two year,4,Yes,cancelled
+65,82.73,Month-to-month,2,No,active
+61,73.15,Month-to-month,2,No,active
+39,76.92,One year,3,No,active
+19,105.59,Two year,3,Yes,cancelled
+34,26.36,One year,4,Yes,cancelled
+56,88.18,Two year,2,Yes,cancelled
+20,51.35,One year,1,Yes,cancelled
+25,90.64,One year,1,No,active
+34,54.66,Month-to-month,0,No,active
+5,87.67,Month-to-month,1,Yes,cancelled
+30,31.29,Month-to-month,4,No,active
+10,27.69,One year,2,No,active
+1,67.17,One year,3,No,active
+28,105.89,One year,2,No,active
+55,83.41,One year,1,No,active
+71,83.23,One year,4,No,active
+32,91.5,Month-to-month,5,Yes,cancelled
+55,60.08,Month-to-month,4,No,active
+17,85.27,One year,1,No,active
+46,55.51,Month-to-month,4,No,active
+48,62.15,Two year,1,No,active
+24,65.25,Month-to-month,1,Yes,cancelled
+33,56.36,Month-to-month,2,No,active
+49,68.35,One year,3,No,active
+23,63.64,Month-to-month,3,Yes,cancelled
+44,52.31,One year,1,No,active
+17,66.48,Month-to-month,0,No,active
+39,73.88,Month-to-month,1,Yes,cancelled
+5,42.5,One year,4,Yes,cancelled
+33,80.44,Month-to-month,1,No,active
+37,57.66,One year,3,Yes,cancelled
+60,74.96,Month-to-month,3,Yes,cancelled
+28,53.37,One year,2,No,active
+1,96.26,Month-to-month,2,Yes,cancelled
+3,93.9,Month-to-month,2,Yes,cancelled
+39,43.77,One year,3,No,active
+59,83.12,One year,3,No,active
+65,106.16,Two year,1,No,active
+59,46.3,Two year,1,No,active
+25,48.28,One year,2,No,active
+36,88.38,Month-to-month,1,No,active
+64,37.32,One year,1,No,active
+61,50.56,Month-to-month,1,No,active
+33,44.63,Two year,2,Yes,cancelled
+35,88.69,One year,1,No,active
+5,52.69,Month-to-month,0,Yes,cancelled
+13,62.88,Two year,1,No,active
+39,51.29,One year,3,No,active
+38,98.71,Month-to-month,3,Yes,cancelled
+42,48.52,One year,1,No,active
+23,34.81,Month-to-month,4,Yes,cancelled
+17,33.83,One year,2,No,active
+33,87.34,Two year,2,No,active
+64,89.15,Month-to-month,3,No,active
+70,101.21,Month-to-month,1,No,active
+4,38.48,Month-to-month,1,No,active
+26,64.22,Two year,2,No,active
+38,130.68,Month-to-month,3,No,active
+16,62.44,One year,6,Yes,cancelled
+26,55.91,One year,2,No,active
+10,69.47,Two year,1,Yes,cancelled
+34,83.25,Month-to-month,5,Yes,cancelled
+64,82.83,Month-to-month,0,No,active
+67,54.64,Two year,1,No,active
+2,55.37,Month-to-month,1,No,active
+46,62.59,Month-to-month,1,No,active
+66,51.75,Month-to-month,4,No,active
+56,39.13,Two year,4,No,active
+5,115.2,Two year,4,Yes,cancelled
+29,59.83,Month-to-month,3,Yes,cancelled
+55,61.24,Month-to-month,2,No,active
+71,62.02,One year,4,Yes,cancelled
+22,67.99,Month-to-month,2,No,active
+21,80.87,Two year,3,Yes,cancelled
+18,58.37,Month-to-month,2,Yes,cancelled
+65,98.48,Month-to-month,1,No,active
+13,84.95,Month-to-month,2,Yes,cancelled
+27,65.23,Month-to-month,2,Yes,cancelled
+10,53.34,Month-to-month,4,Yes,cancelled
+68,97.12,One year,1,Yes,cancelled
+5,65.95,Month-to-month,2,No,active
+37,38.93,One year,2,No,active
+12,95.53,Month-to-month,2,Yes,cancelled
+30,51.84,Month-to-month,1,Yes,cancelled
+43,91.71,Month-to-month,4,Yes,cancelled
+51,20.0,One year,1,No,active
+42,60.78,Month-to-month,1,No,active
+31,99.0,Two year,2,Yes,cancelled
+21,70.13,Month-to-month,5,No,active
+58,84.95,Month-to-month,1,No,active
+49,47.45,Month-to-month,3,No,active
+49,78.69,One year,2,No,active
+56,70.09,Month-to-month,1,No,active
+16,76.08,Month-to-month,2,Yes,cancelled
+71,120.98,Month-to-month,2,No,active
+67,102.61,Month-to-month,2,No,active
+32,89.8,Month-to-month,2,No,active
+15,90.12,One year,1,No,active
+27,47.27,One year,2,No,active
+28,58.22,Month-to-month,3,No,active
+71,31.69,Month-to-month,2,No,active
+21,38.26,Month-to-month,3,Yes,cancelled
+68,47.84,Two year,1,No,active
+17,69.27,One year,2,Yes,cancelled
+67,39.37,Month-to-month,2,No,active
+67,69.02,Two year,1,No,active
+44,66.15,Month-to-month,1,No,active
+8,41.64,Month-to-month,3,Yes,cancelled
+45,108.14,Two year,1,No,active
+66,36.89,One year,1,No,active
+67,97.93,Month-to-month,1,No,active
+33,20.0,One year,1,No,active
+35,66.44,Two year,0,No,active
+28,40.06,Month-to-month,1,No,active
+16,53.64,Month-to-month,4,No,active
+48,115.25,Month-to-month,2,Yes,cancelled
+71,61.33,Two year,0,No,active
+20,42.39,Month-to-month,2,No,active
+61,82.19,Month-to-month,2,No,active
+7,61.11,Month-to-month,1,No,active
+5,73.77,Month-to-month,2,Yes,cancelled
+65,47.14,One year,1,No,active
+9,48.37,Month-to-month,4,No,active
+30,50.31,Two year,2,No,active
+64,89.96,One year,1,No,active
+26,64.33,Month-to-month,0,No,active
+22,43.79,Two year,1,No,active
+3,74.05,Month-to-month,0,No,active
+51,71.99,One year,0,Yes,cancelled
+24,84.34,One year,1,Yes,cancelled
+9,57.95,Month-to-month,1,Yes,cancelled
+35,68.06,Month-to-month,1,Yes,cancelled
+13,80.54,Month-to-month,5,Yes,cancelled
+62,44.77,Month-to-month,2,No,active
+54,92.16,One year,0,No,active
+71,70.41,Month-to-month,2,Yes,cancelled
+71,42.47,Month-to-month,2,No,active
+61,42.29,Two year,1,No,active
+37,67.52,Month-to-month,5,No,active
+13,56.24,Two year,2,No,active
+4,88.87,One year,2,Yes,cancelled
+7,62.83,One year,2,No,active
+17,77.58,Month-to-month,2,Yes,cancelled
+64,48.78,Two year,0,No,active
+16,69.43,Two year,1,No,active
+7,102.89,One year,2,No,active
+68,66.3,One year,1,No,active
+32,56.18,Month-to-month,2,Yes,cancelled
+31,48.4,Month-to-month,1,Yes,cancelled
+22,69.53,Two year,2,Yes,cancelled
+69,105.23,Month-to-month,1,Yes,cancelled
+26,35.91,Month-to-month,2,Yes,cancelled
+62,68.75,Month-to-month,2,No,active
+72,27.15,One year,1,No,active
+33,59.74,One year,1,No,active
+51,76.57,One year,1,No,active
+2,30.49,Month-to-month,1,Yes,cancelled
+57,58.88,Month-to-month,2,No,active
+71,77.26,Month-to-month,2,No,active
+15,73.28,Two year,3,No,active
+1,78.47,Month-to-month,4,Yes,cancelled
+4,45.64,Two year,2,No,active
+62,77.25,Month-to-month,1,No,active
+18,55.0,Two year,2,No,active
+30,87.85,One year,3,No,active
+25,20.0,Two year,4,No,active
+22,62.76,One year,2,No,active
+12,72.47,One year,0,No,active
+30,103.74,One year,0,No,active
+67,72.17,Month-to-month,2,No,active
+26,74.71,Two year,2,No,active
+58,79.39,One year,5,Yes,cancelled
+50,101.33,Month-to-month,3,Yes,cancelled
+58,60.45,Month-to-month,1,No,active
+42,34.92,Month-to-month,2,No,active
+27,30.14,Two year,3,No,active
+19,86.6,One year,1,No,active
+21,75.58,Month-to-month,2,No,active
+38,63.59,One year,2,No,active
+30,55.35,Month-to-month,0,No,active
+30,74.52,Month-to-month,4,Yes,cancelled
+27,75.24,Two year,4,No,active
+67,82.0,Month-to-month,0,No,active
+47,42.28,Month-to-month,2,No,active
+65,25.89,Month-to-month,1,Yes,cancelled
+67,47.16,Month-to-month,2,No,active
+45,36.22,Month-to-month,1,No,active
+7,34.93,Month-to-month,0,Yes,cancelled
+70,109.24,Month-to-month,5,No,active
+35,20.0,Two year,1,No,active
+28,81.74,Month-to-month,2,No,active
+30,92.67,Two year,2,No,active
+7,94.69,One year,3,Yes,cancelled
+48,76.93,Month-to-month,4,Yes,cancelled
+4,103.0,Month-to-month,2,No,active
+52,114.58,Month-to-month,0,Yes,cancelled
+61,62.44,One year,1,No,active
+31,81.19,One year,3,Yes,cancelled
+28,101.89,Month-to-month,2,Yes,cancelled
+49,48.45,Month-to-month,0,No,active
+62,63.88,Month-to-month,1,No,active
+7,54.35,One year,4,Yes,cancelled
+34,81.52,Month-to-month,1,No,active
+24,22.55,Month-to-month,1,No,active
+1,105.92,One year,6,Yes,cancelled
+1,83.34,One year,3,No,active
+39,84.75,Month-to-month,4,No,active
+55,20.0,Month-to-month,1,No,active
+43,44.0,Month-to-month,1,No,active
+18,107.26,Two year,3,No,active
+33,65.56,Month-to-month,2,No,active
+70,26.9,Month-to-month,2,No,active
+61,75.54,Month-to-month,0,No,active
+9,86.98,One year,2,Yes,cancelled

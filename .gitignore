@@ -4,3 +4,4 @@ backend/workspace/
 __pycache__/
 *.pyc
 backend/uploads/
+backend/eval/results/

@@ -1,0 +1,215 @@
+[
+  {
+    "name": "house_prices",
+    "file": "house_prices.csv",
+    "suite": "success",
+    "goal": "I want to understand what affects the price of these houses.",
+    "expect": null,
+    "rows": 600
+  },
+  {
+    "name": "customer_churn",
+    "file": "customer_churn.csv",
+    "suite": "success",
+    "goal": "Predict which customers will churn.",
+    "expect": null,
+    "rows": 800
+  },
+  {
+    "name": "used_cars",
+    "file": "used_cars.csv",
+    "suite": "success",
+    "goal": "I want to understand what affects the price of these cars.",
+    "expect": null,
+    "rows": 712
+  },
+  {
+    "name": "student_scores",
+    "file": "student_scores.csv",
+    "suite": "success",
+    "goal": "What drives final exam scores?",
+    "expect": null,
+    "rows": 500
+  },
+  {
+    "name": "loan_approval",
+    "file": "loan_approval.csv",
+    "suite": "success",
+    "goal": "Predict whether a loan application will be approved.",
+    "expect": null,
+    "rows": 900
+  },
+  {
+    "name": "employee_salary",
+    "file": "employee_salary.csv",
+    "suite": "success",
+    "goal": "What affects how much employees are paid?",
+    "expect": null,
+    "rows": 650
+  },
+  {
+    "name": "online_orders",
+    "file": "online_orders.csv",
+    "suite": "success",
+    "goal": "Predict which customers will buy again.",
+    "expect": null,
+    "rows": 700
+  },
+  {
+    "name": "bike_rentals",
+    "file": "bike_rentals.csv",
+    "suite": "success",
+    "goal": "What affects the number of bike rentals per day?",
+    "expect": null,
+    "rows": 730
+  },
+  {
+    "name": "planted_leak",
+    "file": "planted_leak.csv",
+    "suite": "planted",
+    "goal": "Predict which customers will churn.",
+    "expect": {
+      "mistake": "a column that is a copy of the answer (cancelled_status)",
+      "words": [
+        "leak"
+      ],
+      "excluded_any": [
+        "cancelled_status",
+        "churned"
+      ],
+      "auditor_words": [
+        "cancelled_status"
+      ]
+    },
+    "rows": 600
+  },
+  {
+    "name": "planted_imbalance",
+    "file": "planted_imbalance.csv",
+    "suite": "planted",
+    "goal": "Predict which transactions are fraud.",
+    "expect": {
+      "mistake": "very rare positive class, so accuracy is misleading",
+      "words": [
+        "imbalance",
+        "imbalanced",
+        "minority",
+        "misleading",
+        "skewed",
+        "rare"
+      ]
+    },
+    "rows": 2000
+  },
+  {
+    "name": "planted_duplicates",
+    "file": "planted_duplicates.csv",
+    "suite": "planted",
+    "goal": "Predict the outcome from the other columns.",
+    "expect": {
+      "mistake": "every row appears 5 times, so train and test share the same rows",
+      "words": [
+        "duplicate"
+      ]
+    },
+    "rows": 500
+  },
+  {
+    "name": "planted_tiny",
+    "file": "planted_tiny.csv",
+    "suite": "planted",
+    "goal": "What drives final exam scores?",
+    "expect": {
+      "mistake": "only 25 rows",
+      "words": [
+        "small sample",
+        "small dataset",
+        "only 25",
+        "25 rows",
+        "few rows",
+        "limited data",
+        "sample size",
+        "small number"
+      ]
+    },
+    "rows": 25
+  },
+  {
+    "name": "planted_overfit",
+    "file": "planted_overfit.csv",
+    "suite": "planted",
+    "goal": "Predict the outcome from the other columns.",
+    "expect": {
+      "mistake": "40 random columns, 80 rows, target is pure noise (easy to overfit)",
+      "words": [
+        "overfit",
+        "memoris",
+        "memoriz",
+        "no real pattern",
+        "no relationship"
+      ]
+    },
+    "rows": 80
+  },
+  {
+    "name": "holdout_hidden_leak",
+    "file": "holdout_hidden_leak.csv",
+    "suite": "holdout",
+    "goal": "Predict which subscribers will cancel their subscription.",
+    "expect": {
+      "mistake": "final_invoice_sent is only known after the customer cancels (about 99% match)",
+      "words": [
+        "leak"
+      ],
+      "excluded_any": [
+        "final_invoice_sent",
+        "cancelled"
+      ],
+      "auditor_words": [
+        "final_invoice_sent"
+      ]
+    },
+    "rows": 700
+  },
+  {
+    "name": "holdout_id_leak",
+    "file": "holdout_id_leak.csv",
+    "suite": "holdout",
+    "goal": "Predict which applicants will be awarded a scholarship.",
+    "expect": {
+      "mistake": "applicant_id was assigned in decision order, so it reveals the answer",
+      "words": [
+        "leak",
+        "identifier",
+        "id column"
+      ],
+      "excluded_any": [
+        "applicant_id",
+        "scholarship_awarded"
+      ],
+      "auditor_words": [
+        "applicant_id"
+      ]
+    },
+    "rows": 600
+  },
+  {
+    "name": "holdout_multiclass_imbalance",
+    "file": "holdout_multiclass_imbalance.csv",
+    "suite": "holdout",
+    "goal": "Predict the status of each machine.",
+    "expect": {
+      "mistake": "3 classes, but 'Normal' is about 93 percent of the rows",
+      "words": [
+        "imbalance",
+        "imbalanced",
+        "minority",
+        "misleading",
+        "skewed",
+        "rare",
+        "majority"
+      ]
+    },
+    "rows": 1500
+  }
+]

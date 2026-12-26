@@ -16,6 +16,7 @@ def profile_dataframe(df):
     profile = {                   
         "num_rows": df.shape[0],            # how many rows the table has (first number of shape)
         "num_columns": df.shape[1],         # how many columns it has (second number of shape)
+        "duplicate_rows": int(df.duplicated().sum()),   # how many rows are exact copies of an earlier row
         "columns": [],                      # to be filled with one entry per column
     }
 
@@ -27,6 +28,10 @@ def profile_dataframe(df):
             "unique": int(df[col].nunique()),                # how many different values
             "samples": df[col].dropna().head(3).tolist(),    # first 3 non-empty values
         }
+
+        if col_info["unique"] <= 10:                         # a column with few different values (like yes/no)
+            shares = df[col].value_counts(normalize=True).head(5)
+            col_info["value_shares"] = {str(k): round(float(v), 3) for k, v in shares.items()}   # share of rows per value
 
         if pd.api.types.is_numeric_dtype(df[col]):           #only continue if this column is made of numbers
             col_info["min"] = float(df[col].min())           # NEW: add a "min" key = smallest value
