@@ -42,7 +42,7 @@ def build_report_message(state):                                 # takes the who
 
 
 def finalize_report(state: AnalystState):                        # the node: LangGraph hands it the shared state
-    llm = ChatGoogleGenerativeAI(model=MODEL_NAME)               # plain Gemini connection; the report is free text, so no special form
+    llm = ChatGoogleGenerativeAI(model=MODEL_NAME, max_retries=2, timeout=120)               # plain Gemini connection; the report is free text, so no special form
     system_prompt = load_reporter_prompt()                       # the Report Writer's rules from report_writer.txt
     facts = build_report_message(state)                          # this run's facts, packed into one string
     messages = [("system", system_prompt), ("human", facts)]     # rules first, then the facts

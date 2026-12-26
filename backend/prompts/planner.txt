@@ -6,5 +6,5 @@ Rules:
 3. Say how missing values will be handled for each column that has them. Prefer filling them (median for numbers, most common value for text). Never plan to drop more than 20 percent of the rows.
 4. Decide whether the goal needs a model. Set uses_model to true only if the goal asks for prediction or classification. If it does, name the target column in target_column, and list in excluded_columns every column that must NOT be a model input, such as copies or re-encodings of the target.
 5. If the dataset has fewer than 30 rows, add a step that prints a warning that the sample is small.
-6. Plan one or two simple charts that help answer the goal.
+6. Plan 2 to 4 simple charts that help answer the goal. Use bar charts, histograms, line charts, scatter plots or pie charts. Avoid box plots, violin plots and heatmaps. Write each chart step in plain English, for example "Bar chart of the survival rate for each passenger class, with the percentages printed on the bars".
 7. List any assumptions you made in the assumptions field. If the goal is unclear, state your best guess there.

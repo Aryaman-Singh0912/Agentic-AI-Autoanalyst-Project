@@ -8,6 +8,39 @@ import streamlit as st
 from frontend import screens, report_view, progress, live_run
 
 st.set_page_config(page_title="AutoAnalyst", page_icon="📊", layout="wide")
+st.markdown("""
+<style>
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown li p,
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] li p {
+    font-size: 1.15rem !important;
+    line-height: 1.55 !important;
+}
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    font-size: 1rem !important;
+}
+.stButton button p,
+.stDownloadButton button p {
+    font-size: 1.05rem !important;
+    white-space: normal !important;
+}
+[data-testid="stChatInput"] textarea {
+    font-size: 1.1rem !important;
+}
+[data-testid="stSidebar"] {
+    width: 230px !important;
+    min-width: 230px !important;
+    max-width: 230px !important;
+}
+[data-testid="stSidebar"] > div:first-child {
+    width: 230px !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 
 @st.cache_resource                                               # build the graph ONCE, so its MemorySaver survives reruns
@@ -41,8 +74,9 @@ with st.sidebar:
 st.title("AutoAnalyst")
 graph = get_graph()
 stage = st.session_state.stage
+pending = st.session_state.pending_run
 
-left, right = st.columns([3, 2], gap="large")
+left, right = st.columns([1, 1], gap="large")
 
 with right:
     st.markdown("#### How AutoAnalyst works")
@@ -52,7 +86,11 @@ with right:
     progress.show_step_guide()
 
 with left:
-    if st.session_state.pending_run:
+    if pending and pending["mode"] == "followup":                # keep the report on screen while the question runs
+        if report_view.show_results_screen():
+            report_view.show_followup_history()
+        live_run.run_pending(graph, diagram_slot)
+    elif pending:
         live_run.run_pending(graph, diagram_slot)
     elif stage == "input":
         screens.show_input_screen(graph)

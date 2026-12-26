@@ -33,7 +33,7 @@ def build_followup_message(state):                               # takes the who
 
 
 def followup(state: AnalystState):                               # the node: LangGraph hands it the shared state
-    llm = ChatGoogleGenerativeAI(model=MODEL_NAME)               # plain Gemini connection; the answer is free text
+    llm = ChatGoogleGenerativeAI(model=MODEL_NAME,max_retries=2, timeout=120)               # plain Gemini connection; the answer is free text
     system_prompt = load_followup_prompt()                       # the Follow-up Assistant's rules from followup.txt
     facts = build_followup_message(state)                        # the facts, the history and the new question, in one string
     messages = [("system", system_prompt), ("human", facts)]     # rules first, then the facts

@@ -61,7 +61,7 @@ def build_replan_message(old_plan, complaints):                    # takes the p
 
 
 def planner(state: AnalystState):                              # the node: LangGraph hands it the shared state
-    llm = ChatGoogleGenerativeAI(model=MODEL_NAME).with_structured_output(Plan)   # Gemini must answer in the Plan form
+    llm = ChatGoogleGenerativeAI(model=MODEL_NAME, max_retries=2, timeout=120).with_structured_output(Plan)   # Gemini must answer in the Plan form
     system_prompt = load_planner_prompt()                      # the Planner's rules from planner.txt
     plan_text = build_plan_message(state)                      # this run's job: the goal and the data summary
     messages = [("system", system_prompt), ("human", plan_text)]   # rules first, then the job

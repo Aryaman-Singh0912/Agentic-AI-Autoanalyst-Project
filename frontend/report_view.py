@@ -54,15 +54,8 @@ def show_followup_history():                                     # the earlier q
         with st.chat_message("assistant"):
             st.write(pair["answer"])
 
-
 def handle_followup_input(graph):                                # the chat box itself (top level, not in a column)
     question = st.chat_input("Ask about this analysis")
     if question:
-        try:
-            with st.spinner("Thinking..."):
-                result = helpers.ask_followup(graph, st.session_state.thread_id, question)
-        except Exception as e:
-            st.error(f"Something went wrong: {e}")
-            return
-        st.session_state.result = result
+        st.session_state.pending_run = {"mode": "followup", "question": question}
         st.rerun()

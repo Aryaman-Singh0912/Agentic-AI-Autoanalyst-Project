@@ -82,7 +82,7 @@ def extract_model_results(output):                     # takes the sandbox's pri
     return results                                     # hand back the dictionary (empty {} if nothing valid was found)
 
 def data_scientist(state: AnalystState):                         # THE NODE: LangGraph passes in the whole state
-    llm = ChatGoogleGenerativeAI(model=MODEL_NAME)               # create the Gemini connection, using the model from config.py
+    llm = ChatGoogleGenerativeAI(model=MODEL_NAME,max_retries=2, timeout=120)               # create the Gemini connection, using the model from config.py
     system_prompt = load_system_prompt()                         # read your rules file into a string
 
     task = build_task_message(state["user_goal"], state["dataset_profile"], state.get("plan"))  # build this run's job: goal + data summary + the plan (None if there isn't one)

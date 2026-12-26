@@ -61,10 +61,9 @@ def summarize(node, update):                                     # one plain sen
     if node == "data_scientist":
         history = update.get("code_history", []) or []
         last = history[-1] if history else {}
-        status = "ran successfully" if last.get("success") else "crashed"
-        text = f"The latest script {status} (scripts written so far: {len(history)})."
-        text += f" Cleaning steps logged: {len(update.get('cleaning_log', []) or [])}."
-        text += f" Charts: {len(update.get('charts', []) or [])}."
+        status = "ran fine" if last.get("success") else "crashed"
+        text = (f"Script {status}. {len(update.get('charts', []) or [])} charts, "
+                f"{len(update.get('cleaning_log', []) or [])} cleaning steps.")
         mr = update.get("model_results") or {}
         if mr:
             text += f" Model scores: train {mr.get('train_score')}, test {mr.get('test_score')}."
@@ -78,35 +77,83 @@ def summarize(node, update):                                     # one plain sen
             return f"Review round {len(verdicts)}: approved."
         where = "the plan" if v.get("fix_by") == "planner" else "the code"
         complaints = v.get("complaints", []) or []
-        first = f" First complaint: {complaints[0][:160]}" if complaints else ""
-        return f"Review round {len(verdicts)}: sent back, the problem is in {where} ({len(complaints)} complaint(s)).{first}"
+        first = f" {complaints[0]}" if complaints else ""
+        return f"Round {len(verdicts)}: sent back. Problem is in {where}.{first}"
     if node == "finalize_report":
         report = update.get("final_report", "") or ""
         warn = " It carries a warning about unresolved issues." if report.startswith("> **Warning") else ""
         return f"Report written ({len(report)} characters).{warn}"
+    if node == "followup":
+        pairs = update.get("conversation_memory", []) or []
+        question = pairs[-1]["question"] if pairs else ""
+        return f"Answered your question: \u201c{question[:120]}\u201d"
     return "Done."
 
 
-def _render_panel(now_slot, log_slot, prog):                     # the "right now" box and the finished-steps list
+BAR_STEPS = ["load_and_profile_data", "planner", "human_approval",
+             "data_scientist", "auditor", "finalize_report"]
+
+SHORT = {                                                        # one-line description per step
+    "load_and_profile_data": "Reading your file.",
+    "planner": "Writing the plan.",
+    "human_approval": "Waiting for your approval.",
+    "data_scientist": "Writing and running the code. This is the slowest step.",
+    "auditor": "Checking the work for mistakes.",
+    "finalize_report": "Writing your report.",
+    "followup": "Answering your question.",
+}
+
+
+def _clock_html(step_seconds, run_seconds):                      # a clock that ticks in the browser
+    return f"""
+    <div style="font-family:Arial,sans-serif;color:#E5E7EB;font-size:20px;">
+      ⏱ This step: <b id="s"></b> &nbsp;·&nbsp; Whole run: <b id="r"></b>
+    </div>
+    <script>
+      var t0 = Date.now();
+      var s0 = {int(step_seconds)}, r0 = {int(run_seconds)};
+      function f(x) {{ var m = Math.floor(x / 60); return m > 0 ? m + "m " + (x % 60) + "s" : x + "s"; }}
+      function tick() {{
+        var d = Math.floor((Date.now() - t0) / 1000);
+        document.getElementById("s").textContent = f(s0 + d);
+        document.getElementById("r").textContent = f(r0 + d);
+      }}
+      tick(); setInterval(tick, 1000);
+    </script>"""
+
+
+def _row(entry):                                                 # one finished step, two short lines
+    info = progress.NODE_INFO.get(entry["node"], {"icon": "•", "title": entry["node"]})
+    st.markdown(f"✅ **{info['title']}** · {_fmt(entry['seconds'])}")
+    st.caption(entry["summary"])
+
+
+def _render_panel(now_slot, log_slot, prog):
     active = prog["active"]
+    now = time.time()
     with now_slot.container():
         if active in progress.NODE_INFO:
             info = progress.NODE_INFO[active]
-            st.markdown(f"### {info['icon']} Now: {info['doing']}")
-            st.info(info["details"])
-            if active in ("data_scientist", "auditor"):
-                st.caption("This is usually the slowest part. It can take a few minutes if the code needs retries "
-                           "or the Auditor sends the work back.")
+            st.markdown(f"### {info['icon']} {info['doing']}")
+            if active in BAR_STEPS:
+                position = BAR_STEPS.index(active)
+                st.progress(position / len(BAR_STEPS), text=f"Step {position + 1} of {len(BAR_STEPS)}")
+            st.caption(SHORT.get(active, ""))
+            st.iframe(_clock_html(now - prog["step_started"], now - prog["run_started"]), height=45)
+            with st.expander("What is this step doing?"):
+                st.write(info["details"])
         else:
-            st.markdown("### \u2705 All steps finished")
-        st.caption(f"Time since this run started: {_fmt(time.time() - prog['run_started'])} "
-                   "(updated each time a step finishes)")
+            st.markdown(f"### ✅ All done in {_fmt(now - prog['run_started'])}")
     with log_slot.container():
         if prog["log"]:
             st.markdown("#### Steps finished")
-            for entry in reversed(prog["log"]):
-                info = progress.NODE_INFO.get(entry["node"], {"icon": "\u2022", "title": entry["node"]})
-                st.success(f"**{info['icon']} {info['title']}** \u00b7 {_fmt(entry['seconds'])}  \n{entry['summary']}")
+            entries = list(reversed(prog["log"]))
+            for entry in entries[:2]:
+                _row(entry)
+            if len(entries) > 2:
+                with st.expander(f"Earlier steps ({len(entries) - 2})"):
+                    for entry in entries[2:]:
+                        _row(entry)
 
 
 def _stream(graph, graph_input, config, prog, now_slot, log_slot, diagram_slot):
@@ -143,12 +190,17 @@ def _stream(graph, graph_input, config, prog, now_slot, log_slot, diagram_slot):
     return result
 
 
-def run_pending(graph, diagram_slot):                            # runs the analysis step the user just asked for
+def run_pending(graph, diagram_slot):                            # runs the step the user just asked for
     pending = st.session_state.pending_run
+    mode = pending["mode"]
     if pending.get("started"):                                   # the page restarted while a run was going
         st.session_state.pending_run = None
-        st.warning("The run was interrupted, because the page was reloaded or something was clicked while it was "
-                   "running. Please click 'New analysis' in the sidebar and start again.")
+        if mode == "followup":
+            st.warning("Your question was interrupted because the page was reloaded or clicked while it was "
+                       "working. Please ask it again.")
+        else:
+            st.warning("The run was interrupted, because the page was reloaded or something was clicked while it "
+                       "was running. Please click 'New analysis' in the sidebar and start again.")
         return
     st.session_state.pending_run = {**pending, "started": True}
 
@@ -157,18 +209,27 @@ def run_pending(graph, diagram_slot):                            # runs the anal
     prog["run_started"] = time.time()
     prog["step_started"] = time.time()
 
-    if pending["mode"] == "start":
+    if mode == "start":
         graph_input = {"dataset_path": pending["path"], "user_goal": pending["goal"]}
         title = "Analysis in progress"
         prog["visits"]["START"] = 1
         prog["traveled"].append(["START", "load_and_profile_data"])
         prog["active"] = "load_and_profile_data"
+    elif mode == "followup":
+        graph_input = {"followup_question": pending["question"]}
+        title = "Answering your question"
+        prog["log"] = []                                         # show only this question's step
+        prog["visits"].setdefault("START", 1)
+        prog["traveled"].append(["START", "followup"])
+        prog["active"] = "followup"
+        with st.chat_message("user"):
+            st.write(pending["question"])
     else:
         graph_input = Command(resume=pending["answer"])
         title = "Running the analysis" if pending["answer"] == "approve" else "Updating the plan"
 
     st.subheader(title)
-    st.warning("Please don't click anything or close this tab until it finishes. A click restarts the page and stops the run.")
+    st.caption("⚠️ Don't click anything until this finishes. A click stops the run.")
     now_slot = st.empty()
     log_slot = st.empty()
     _render_panel(now_slot, log_slot, prog)

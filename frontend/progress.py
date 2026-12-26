@@ -1,4 +1,7 @@
+import html
+
 import streamlit as st
+import streamlit.components.v1 as components
 
 STEP_ORDER = ["load_and_profile_data", "planner", "human_approval", "data_scientist",
               "auditor", "finalize_report", "followup"]
@@ -60,93 +63,148 @@ NODE_INFO = {                                                    # words shown t
     },
 }
 
-DIAGRAM_NODES = {                                                # key -> (title, subtitle) drawn inside each box
-    "START": ("Start", ""),
-    "load_and_profile_data": ("Read the data", "summarises your CSV"),
-    "planner": ("Planner", "writes the plan"),
-    "human_approval": ("You approve", "approve or give feedback"),
-    "data_scientist": ("Data Scientist", "writes and runs the code"),
-    "auditor": ("Auditor", "checks the work"),
-    "finalize_report": ("Report Writer", "explains the results"),
-    "followup": ("Follow-up Assistant", "answers your questions"),
-    "END": ("Finish", ""),
+TIPS = {key: f"{info['title']}: {info['details']}" for key, info in NODE_INFO.items()}
+TIPS["START"] = "Where a new analysis begins."
+TIPS["END"] = "The analysis is finished."
+
+
+W, H = 810, 1045                                                 # size of the drawing
+BOX_H = 76
+FONT = "Arial, Helvetica, sans-serif"
+
+NODES = {                                                        # key: (title, subtitle, centre x, centre y, width, shape)
+    "START": ("Start", "", 280, 35, 100, "oval"),
+    "load_and_profile_data": ("Read the data", "summarises your CSV", 280, 155, 250, "box"),
+    "planner": ("Planner", "writes the plan", 280, 295, 250, "box"),
+    "human_approval": ("You approve", "approve or give feedback", 280, 435, 250, "box"),
+    "data_scientist": ("Data Scientist", "writes and runs the code", 280, 585, 250, "box"),
+    "auditor": ("Auditor", "checks the work", 280, 735, 250, "box"),
+    "finalize_report": ("Report Writer", "explains the results", 280, 880, 250, "box"),
+    "followup": ("Follow-up", "answers questions", 690, 155, 190, "box"),
+    "END": ("Finish", "", 280, 1000, 110, "oval"),
 }
 
-EDGES = [                                                        # (from, to, label, is_back_arrow)
-    ("START", "load_and_profile_data", "new analysis", False),
-    ("load_and_profile_data", "planner", "", False),
-    ("planner", "human_approval", "plan ready", False),
-    ("human_approval", "planner", "changes requested", True),
-    ("human_approval", "data_scientist", "approved", False),
-    ("data_scientist", "auditor", "code ran", False),
-    ("data_scientist", "END", "every attempt crashed", False),
-    ("auditor", "data_scientist", "fix the code", True),
-    ("auditor", "planner", "plan was the problem", True),
-    ("auditor", "finalize_report", "approved, or 3 rounds used", False),
-    ("finalize_report", "END", "", False),
-    ("START", "followup", "follow-up question", False),
-    ("followup", "END", "", True),
+EDGES = [                                                        # (from, to, points, label, label x, label y, label rotated)
+    ("START", "load_and_profile_data", [(280, 59), (280, 117)], "new analysis", 292, 93, False),
+    ("load_and_profile_data", "planner", [(280, 193), (280, 257)], "", 0, 0, False),
+    ("planner", "human_approval", [(280, 333), (280, 397)], "plan ready", 292, 372, False),
+    ("human_approval", "planner", [(155, 435), (105, 435), (105, 308), (155, 308)], "changes requested", 95, 380, True),
+    ("human_approval", "data_scientist", [(280, 473), (280, 547)], "approved", 292, 517, False),
+    ("data_scientist", "auditor", [(280, 623), (280, 697)], "code ran", 292, 667, False),
+    ("data_scientist", "END", [(405, 585), (545, 585), (545, 990), (335, 990)], "every attempt crashed", 537, 788, True),
+    ("auditor", "data_scientist", [(155, 725), (105, 725), (105, 585), (155, 585)], "fix the code", 95, 655, True),
+    ("auditor", "planner", [(155, 747), (40, 747), (40, 282), (155, 282)], "plan was the problem", 30, 515, True),
+    ("auditor", "finalize_report", [(280, 773), (280, 842)], "approved or 3 rounds", 292, 815, False),
+    ("finalize_report", "END", [(280, 918), (280, 976)], "", 0, 0, False),
+    ("START", "followup", [(330, 35), (690, 35), (690, 117)], "follow-up question", 400, 27, False),
+    ("followup", "END", [(690, 193), (690, 1010), (335, 1010)], "", 0, 0, False),
 ]
+
+STYLE = {                                                        # state -> (colour, width, dash, arrow marker, css class)
+    "last": ("#EF4444", 4, "", "ah-red", "last"),
+    "done": ("#22C55E", 2.5, "", "ah-green", "done"),
+    "idle": ("#6B7280", 1.6, ' stroke-dasharray="6 5"', "ah-gray", "idle"),
+}
+
+DEFS = (
+    "<defs>"
+    + "".join(
+        f'<marker id="{mid}" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" '
+        f'markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L11,6 L0,11 z" fill="{col}"/></marker>'
+        for mid, col in (("ah-gray", "#6B7280"), ("ah-green", "#22C55E"), ("ah-red", "#EF4444"))
+    )
+    + "</defs>"
+)
+
+CSS = (
+    "html,body{margin:0;background:transparent;overflow:hidden;}"
+    "svg{width:100%;height:auto;display:block;}"
+    ".node{cursor:help;}"
+    ".node:hover rect,.node:hover ellipse{filter:brightness(1.3);}"
+    ".node.active rect,.node.active ellipse{animation:pulse 1.3s ease-in-out infinite;"
+    "filter:drop-shadow(0 0 7px rgba(245,158,11,.9));}"
+    "@keyframes pulse{0%,100%{stroke-width:3;}50%{stroke-width:8;}}"
+    ".edge.last{stroke-dasharray:12 7;animation:flow .7s linear infinite;}"
+    "@keyframes flow{to{stroke-dashoffset:-19;}}"
+)
 
 
 def new_progress():                                              # a blank tracker for one analysis
     return {"visits": {}, "traveled": [], "active": None, "log": [], "started": None}
 
-
-def _node_line(key, count, is_active):
-    title, sub = DIAGRAM_NODES[key]
-    label = title if count < 2 else f"{title}  (x{count})"
-    if sub:
-        label += "\\n" + sub                                     # a DOT line break
+def _node_svg(key, count, is_active):
+    title, sub, cx, cy, width, shape = NODES[key]
     if is_active:
-        colors = 'fillcolor="#F59E0B", fontcolor="#111827", color="#B45309", penwidth=3'
+        fill, stroke, sw, tc = "#F59E0B", "#B45309", 3, "#111827"
     elif count > 0:
-        colors = 'fillcolor="#166534", fontcolor="#ECFDF5", color="#22C55E", penwidth=1.5'
+        fill, stroke, sw, tc = "#166534", "#22C55E", 1.5, "#ECFDF5"
     else:
-        colors = 'fillcolor="#374151", fontcolor="#D1D5DB", color="#6B7280", penwidth=1'
-    oval = key in ("START", "END")
-    shape = "oval" if oval else "box"
-    style = "filled" if oval else "rounded,filled"
-    return f'{key} [label="{label}", shape={shape}, style="{style}", {colors}];'
+        fill, stroke, sw, tc = "#374151", "#6B7280", 1, "#D1D5DB"
+    label = title if count < 2 else f"{title} (x{count})"
+    if shape == "oval":
+        body = (f'<ellipse cx="{cx}" cy="{cy}" rx="{width / 2}" ry="24" fill="{fill}" '
+                f'stroke="{stroke}" stroke-width="{sw}"/>')
+    else:
+        body = (f'<rect x="{cx - width / 2}" y="{cy - BOX_H / 2}" width="{width}" height="{BOX_H}" rx="12" '
+                f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+    if sub:
+        text = (f'<text x="{cx}" y="{cy - 4}" text-anchor="middle" font-family="{FONT}" font-size="22" '
+                f'font-weight="700" fill="{tc}">{html.escape(label)}</text>'
+                f'<text x="{cx}" y="{cy + 18}" text-anchor="middle" font-family="{FONT}" font-size="17" '
+                f'fill="{tc}">{html.escape(sub)}</text>')
+    else:
+        text = (f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" font-family="{FONT}" font-size="22" '
+                f'font-weight="700" fill="{tc}">{html.escape(label)}</text>')
+    css_class = "node active" if is_active else "node"
+    return f'<g class="{css_class}"><title>{html.escape(TIPS.get(key, ""))}</title>{body}{text}</g>'
 
 
-def _edge_line(src, dst, label, back, traveled, last):
-    if (src, dst) == last:                                       # the arrow just traced
-        style = 'color="#EF4444", fontcolor="#EF4444", penwidth=4, arrowsize=1.3'
-    elif (src, dst) in traveled:                                 # arrows traced earlier
-        style = 'color="#22C55E", fontcolor="#22C55E", penwidth=2.5'
-    else:                                                        # arrows not used (yet)
-        style = 'color="#6B7280", style=dashed, penwidth=1.2'
-    extra = ", constraint=false" if back else ""
-    return f'{src} -> {dst} [label="{label}", {style}{extra}];'
+def _edge_svg(edge, state):
+    src, dst, pts, label, lx, ly, rotated = edge
+    color, width, dash, marker, cls = STYLE[state]
+    points = " ".join(f"{x},{y}" for x, y in pts)
+    parts = [f'<polyline class="edge {cls}" points="{points}" fill="none" stroke="{color}" '
+             f'stroke-width="{width}"{dash} stroke-linejoin="round" marker-end="url(#{marker})"/>']
+    if label:
+        label_color = "#9CA3AF" if state == "idle" else color
+        transform = f' transform="rotate(-90 {lx} {ly})"' if rotated else ""
+        anchor = "middle" if rotated else "start"
+        parts.append(f'<text x="{lx}" y="{ly}" text-anchor="{anchor}" font-family="{FONT}" font-size="20" '
+                     f'fill="{label_color}"{transform}>{html.escape(label)}</text>')
+    if state == "last":                                          # a dot travelling along the arrow just taken
+        d = "M" + " L".join(f"{x},{y}" for x, y in pts)
+        parts.append(f'<circle r="7" fill="#EF4444"><animateMotion dur="1.4s" repeatCount="indefinite" path="{d}"/></circle>')
+    return "".join(parts)
 
-
-def build_dot(progress):                                         # the whole diagram as Graphviz text
+def build_svg(progress):
     visits = progress["visits"]
     active = progress["active"]
     traveled = [tuple(e) for e in progress["traveled"]]
     last = traveled[-1] if traveled else None
-    out = [
-        "digraph G {",
-        '  rankdir=TB; bgcolor="transparent"; pad=0.2; nodesep=0.45; ranksep=0.6; size="7,12";',
-        '  node [fontname="Helvetica", fontsize=12, margin="0.2,0.12"];',
-        '  edge [fontname="Helvetica", fontsize=10, fontcolor="#9CA3AF"];',
-    ]
-    for key in DIAGRAM_NODES:
-        out.append("  " + _node_line(key, visits.get(key, 0), key == active))
-    out.append("  { rank=same; load_and_profile_data; followup; }")
-    for src, dst, label, back in EDGES:
-        out.append("  " + _edge_line(src, dst, label, back, traveled, last))
-    out.append("}")
-    return "\n".join(out)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">', DEFS]
+    for edge in EDGES:                                           # arrows first, so the boxes sit on top of them
+        pair = (edge[0], edge[1])
+        state = "last" if pair == last else ("done" if pair in traveled else "idle")
+        parts.append(_edge_svg(edge, state))
+    for key in NODES:
+        parts.append(_node_svg(key, visits.get(key, 0), key == active))
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def build_page(progress):
+    return ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>"
+            + build_svg(progress) + "</body></html>")
 
 
 def draw_diagram(slot, progress):                                # draw (or redraw) the diagram inside a placeholder
-    slot.graphviz_chart(build_dot(progress))
+    with slot.container():
+        st.iframe(build_page(progress), height=950)
 
 
 def show_legend():
-    st.caption("🟩 finished   🟧 running now   ⬜ not reached yet   🟥 red arrow = the step just taken")
+    st.caption("🟩 finished   🟧 running now   ⬜ not reached yet   🟥 red arrow = the step just taken.  "
+               "Hover over a box to see what it does.")
 
 
 def show_step_guide():

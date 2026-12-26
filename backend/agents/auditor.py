@@ -51,7 +51,7 @@ def build_audit_message(state):                                        # takes t
 
 
 def auditor(state: AnalystState):                                # the node: LangGraph hands it the shared state
-    llm = ChatGoogleGenerativeAI(model=MODEL_NAME).with_structured_output(AuditVerdict)  # Gemini must answer in AuditVerdict shape
+    llm = ChatGoogleGenerativeAI(model=MODEL_NAME,max_retries=2, timeout=120).with_structured_output(AuditVerdict)  # Gemini must answer in AuditVerdict shape
     system_prompt = load_auditor_prompt()                        # the reviewer rules from auditor.txt
     audit_text = build_audit_message(state)                      # the work to review, packed into one message
     messages = [("system", system_prompt), ("human", audit_text)]  # rules first, then the work
