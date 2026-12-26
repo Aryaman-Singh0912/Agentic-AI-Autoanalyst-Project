@@ -237,8 +237,8 @@ I built this to learn two things at once: how a multi-agent system works when yo
 You need Python 3 and a free Gemini API key from [Google AI Studio](https://aistudio.google.com/). The commands below are for Windows PowerShell. On macOS or Linux, use `source venv/bin/activate` instead of the activation line.
 
 ```powershell
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/Aryaman-Singh0912/Agentic-AI-Autoanalyst-Project.git
+cd Agentic-AI-Autoanalyst-Project
 
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -383,7 +383,7 @@ Agent behaviour is controlled by the plain-text files in `backend/prompts/`, so 
 
 ## Maintainers
 
-[@your-username](https://github.com/your-username)
+[@Aryaman-Singh0912](https://github.com/Aryaman-Singh0912)
 
 ## Contributing
 
@@ -393,4 +393,4 @@ Questions and bug reports: please open an issue. If you find a security problem 
 
 No license has been chosen for this project yet. All rights reserved by the repository owner.
 
-(c) your-username
+(c) Aryaman-Singh0912
